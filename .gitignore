@@ -1,0 +1,17 @@
+# Trained models — 87 MB each, regenerable with phase3.py
+models/
+
+# Source dataset — redownloadable from HuggingFace via `python phase0.py --download`
+data/raw/
+
+# data/splits/ IS tracked: it pins the exact cleaned split every reported
+# metric was computed on. Regenerable from phase0.py (seed 42), but committing
+# it makes the numbers reproducible without re-running the download.
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+.env

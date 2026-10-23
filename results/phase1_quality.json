@@ -1,0 +1,379 @@
+{
+  "quality": {
+    "overall_score": 73.95,
+    "max_score": 100.0,
+    "gate": 60.0,
+    "passed": false,
+    "per_dimension_gate": 12.0,
+    "dimensions": [
+      {
+        "name": "Data Quality",
+        "points": 20.0,
+        "max_points": 20.0,
+        "passed": true,
+        "sub_scores": [
+          {
+            "name": "schema validity",
+            "points": 5.0,
+            "max": 5.0,
+            "detail": "0/5357 records failed validation (0.000%)"
+          },
+          {
+            "name": "duplicate rate",
+            "points": 5.0,
+            "max": 5.0,
+            "detail": "0.00% exact duplicates (full marks at 0%, zero at 5%)"
+          },
+          {
+            "name": "label balance",
+            "points": 5.0,
+            "max": 5.0,
+            "detail": "50.3% compatible (full marks 45-55%, zero outside 40-60%)"
+          },
+          {
+            "name": "format consistency",
+            "points": 5.0,
+            "max": 5.0,
+            "detail": "100.0% well-formed prefixes; 0 label contradictions; 0 self-pairs"
+          }
+        ]
+      },
+      {
+        "name": "Diversity",
+        "points": 16.56,
+        "max_points": 20.0,
+        "passed": true,
+        "sub_scores": [
+          {
+            "name": "vocabulary size",
+            "points": 2.27,
+            "max": 5.0,
+            "detail": "790 unique tokens over 97,111 (full marks at 1,500+)"
+          },
+          {
+            "name": "category distribution",
+            "points": 4.29,
+            "max": 5.0,
+            "detail": "12 categories, normalized entropy 0.829"
+          },
+          {
+            "name": "subcategory coverage",
+            "points": 5.0,
+            "max": 5.0,
+            "detail": "37 genuine preference areas of 513 raw subcategory values (rest are score_N / compound labels); card claims 23+"
+          },
+          {
+            "name": "pair type coverage",
+            "points": 5.0,
+            "max": 5.0,
+            "detail": "9/9 pair types, normalized entropy 0.902"
+          }
+        ]
+      },
+      {
+        "name": "Bias Detection",
+        "points": 10.86,
+        "max_points": 20.0,
+        "passed": false,
+        "sub_scores": [
+          {
+            "name": "gender/label independence",
+            "points": 4.49,
+            "max": 5.0,
+            "detail": "P(compatible) boy-first 0.509 vs girl-first 0.498, gap 0.0103"
+          },
+          {
+            "name": "length/label independence",
+            "points": 3.08,
+            "max": 5.0,
+            "detail": "mean words: compatible 18.8 vs incompatible 17.1 (9.6% of pooled mean)"
+          },
+          {
+            "name": "category/label balance",
+            "points": 3.3,
+            "max": 5.0,
+            "detail": "mean |P(compatible|category) - base| = 0.119 across 11 categories"
+          },
+          {
+            "name": "vocabulary leakage",
+            "points": 0.0,
+            "max": 5.0,
+            "detail": "strongest single token deviates 0.503 from base rate 0.503 (full marks at <=0.10)"
+          }
+        ]
+      },
+      {
+        "name": "Linguistic Quality",
+        "points": 14.24,
+        "max_points": 20.0,
+        "passed": true,
+        "sub_scores": [
+          {
+            "name": "readability",
+            "points": 4.76,
+            "max": 5.0,
+            "detail": "Flesch reading ease 58.1 (full marks 60-95: plain, conversational English)"
+          },
+          {
+            "name": "length distribution",
+            "points": 5.0,
+            "max": 5.0,
+            "detail": "mean 9.0 words/text (median 8, range 3-26)"
+          },
+          {
+            "name": "repetition",
+            "points": 0.58,
+            "max": 5.0,
+            "detail": "87.5% of trigram tokens are repeats across the corpus (17,740 distinct)"
+          },
+          {
+            "name": "naturalness (template reuse)",
+            "points": 3.9,
+            "max": 5.0,
+            "detail": "top-10 openings cover 27.8% of texts; 84.1% of texts are unique"
+          }
+        ]
+      },
+      {
+        "name": "Real-life Matching",
+        "points": 12.29,
+        "max_points": 20.0,
+        "passed": true,
+        "sub_scores": [
+          {
+            "name": "label rule consistency",
+            "points": 1.05,
+            "max": 8.0,
+            "detail": "re-running the generator's judge on its own 1,080 LLM-judged pairs reproduces 55.9% of stored labels"
+          },
+          {
+            "name": "label determinacy",
+            "points": 3.23,
+            "max": 4.0,
+            "detail": "343 pairs (6.4% of corpus) sit in the score-5 band reachable from both a compatible and an incompatible branch"
+          },
+          {
+            "name": "preferences per profile",
+            "points": 4.0,
+            "max": 4.0,
+            "detail": "mean 1.32 stated preferences per profile (plausible range 1-3.5)"
+          },
+          {
+            "name": "preference vocabulary breadth",
+            "points": 4.0,
+            "max": 4.0,
+            "detail": "715 distinct content tokens (card claims 300+ preference items)"
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  "details": {
+    "bias": {
+      "gender_label_rates": {
+        "boy": 0.5085820895522388,
+        "girl": 0.4983190138214419
+      },
+      "gender_gap": 0.010263075730796933,
+      "mean_words_by_label": {
+        "0": 17.084962406015038,
+        "1": 18.806080830552467
+      },
+      "length_gap_relative": 0.09587620780990175,
+      "category_label_skew": {
+        "lifestyle": 0.0512490697768575,
+        "dealbreakers": 0.503453425424678,
+        "values": 0.08354867101138075,
+        "interests_and_values": 0.15161903834343793,
+        "dealbreakers_and_interests": 0.0027194140814948975,
+        "interests": 0.11583591467684484,
+        "lifestyle_and_interests": 0.07497794712434169,
+        "interests_and_lifestyle": 0.015415147912716254,
+        "values_and_lifestyle": 0.10180973247005887,
+        "values_and_interests": 0.0748598275873702,
+        "lifestyle_and_values": 0.1373232736044483
+      },
+      "pair_type_label_rates": {
+        "compatible": {
+          "n": 1137,
+          "p_compatible": 0.9815303430079155
+        },
+        "subtle_mismatch": {
+          "n": 1062,
+          "p_compatible": 0.583804143126177
+        },
+        "dealbreaker": {
+          "n": 766,
+          "p_compatible": 0.0
+        },
+        "incompatible": {
+          "n": 753,
+          "p_compatible": 0.0
+        },
+        "llm_judged_compatible": {
+          "n": 621,
+          "p_compatible": 1.0
+        },
+        "llm_judged_incompatible": {
+          "n": 459,
+          "p_compatible": 0.0
+        },
+        "complex_compatible": {
+          "n": 330,
+          "p_compatible": 1.0
+        },
+        "complex_incompatible": {
+          "n": 210,
+          "p_compatible": 0.0
+        },
+        "curated_realistic": {
+          "n": 19,
+          "p_compatible": 0.5263157894736842
+        }
+      },
+      "pair_type_deterministic_fraction": 0.798207952212059,
+      "vocab_leakage_max": 0.503453425424678,
+      "vocab_leakage_top": [
+        [
+          "i'll",
+          75,
+          0.0
+        ],
+        [
+          "line",
+          153,
+          0.0
+        ],
+        [
+          "tendency",
+          75,
+          0.0
+        ],
+        [
+          "toward",
+          75,
+          0.0
+        ],
+        [
+          "draw",
+          153,
+          0.0
+        ],
+        [
+          "admit",
+          75,
+          0.0
+        ],
+        [
+          "where",
+          83,
+          0.0
+        ],
+        [
+          "prone",
+          73,
+          0.0
+        ],
+        [
+          "be",
+          133,
+          0.0
+        ],
+        [
+          "complete",
+          75,
+          0.0
+        ],
+        [
+          "dealbreaker",
+          141,
+          0.0
+        ],
+        [
+          "negotiable",
+          69,
+          0.0
+        ]
+      ],
+      "base_rate": 0.503453425424678
+    },
+    "linguistic": {
+      "flesch_reading_ease": 58.0694514612816,
+      "flesch_per_text_n": 4000,
+      "trigram_repetition_rate": 0.8750578069051174,
+      "distinct_trigrams": 17740,
+      "top10_opening_share": 0.2780474145977226,
+      "unique_text_rate": 0.8413291021093896
+    },
+    "real_life": {
+      "label_rule_replication": {
+        "available": true,
+        "n_judged_pairs": 1080,
+        "checked": 1080,
+        "agreement": 0.5592592592592592
+      },
+      "score_band_ambiguity": {
+        "n_scored_pairs": 1080,
+        "bands": {
+          "1": {
+            "n": 2,
+            "p_compatible": 0.0
+          },
+          "3": {
+            "n": 170,
+            "p_compatible": 0.052941176470588235
+          },
+          "4": {
+            "n": 158,
+            "p_compatible": 0.06962025316455696
+          },
+          "5": {
+            "n": 343,
+            "p_compatible": 0.565597667638484
+          },
+          "6": {
+            "n": 266,
+            "p_compatible": 1.0
+          },
+          "7": {
+            "n": 86,
+            "p_compatible": 1.0
+          },
+          "8": {
+            "n": 28,
+            "p_compatible": 1.0
+          },
+          "9": {
+            "n": 27,
+            "p_compatible": 1.0
+          }
+        },
+        "n_ambiguous": 343,
+        "ambiguous_fraction_of_corpus": 0.06402837408997573,
+        "ambiguous_fraction_of_scored": 0.3175925925925926
+      },
+      "mean_preferences_per_profile": 1.3248086615643084,
+      "content_token_types": 715
+    }
+  },
+  "exploration": {
+    "text_stats": {
+      "unique_tokens": 790,
+      "total_tokens": 97111,
+      "type_token_ratio": 0.008135020749451658,
+      "mean_words": 8.975732686204966,
+      "unique_text_rate": 0.8413291021093896,
+      "mean_words_by_label": {
+        "0": 17.084962406015038,
+        "1": 18.806080830552467
+      }
+    }
+  },
+  "figures": [
+    "results/figures/phase1_pair_type_labels.png",
+    "results/figures/phase1_category_label_rate.png",
+    "results/figures/phase1_length_by_label.png",
+    "results/figures/phase1_subcategories.png"
+  ]
+}

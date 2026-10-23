@@ -1,0 +1,72 @@
+{
+  "seed": 42,
+  "val_fraction": 0.1,
+  "n_total": 5951,
+  "n_train": 5357,
+  "n_val": 594,
+  "strata": {
+    "label=0|compatible": {
+      "total": 23,
+      "train": 21,
+      "val": 2
+    },
+    "label=0|complex_incompatible": {
+      "total": 233,
+      "train": 210,
+      "val": 23
+    },
+    "label=0|curated_realistic": {
+      "total": 9,
+      "train": 9,
+      "val": 0
+    },
+    "label=0|dealbreaker": {
+      "total": 851,
+      "train": 766,
+      "val": 85
+    },
+    "label=0|incompatible": {
+      "total": 837,
+      "train": 753,
+      "val": 84
+    },
+    "label=0|llm_judged_incompatible": {
+      "total": 510,
+      "train": 459,
+      "val": 51
+    },
+    "label=0|subtle_mismatch": {
+      "total": 491,
+      "train": 442,
+      "val": 49
+    },
+    "label=1|compatible": {
+      "total": 1240,
+      "train": 1116,
+      "val": 124
+    },
+    "label=1|complex_compatible": {
+      "total": 367,
+      "train": 330,
+      "val": 37
+    },
+    "label=1|curated_realistic": {
+      "total": 11,
+      "train": 10,
+      "val": 1
+    },
+    "label=1|llm_judged_compatible": {
+      "total": 690,
+      "train": 621,
+      "val": 69
+    },
+    "label=1|subtle_mismatch": {
+      "total": 689,
+      "train": 620,
+      "val": 69
+    }
+  },
+  "unsplit_strata_kept_in_train": [
+    "label=0|curated_realistic"
+  ]
+}

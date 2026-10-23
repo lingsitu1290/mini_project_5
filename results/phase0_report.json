@@ -1,0 +1,319 @@
+{
+  "repo_id": "dipenbhuva/dating-compatibility-pairs",
+  "schema": {
+    "train": {
+      "lines": 6000,
+      "valid": 6000,
+      "invalid": 0
+    },
+    "eval": {
+      "lines": 1469,
+      "valid": 1469,
+      "invalid": 0
+    }
+  },
+  "metadata_checks": [
+    {
+      "split": "train",
+      "field": "total_pairs",
+      "claimed": 6000,
+      "observed": 6000,
+      "matches": true
+    },
+    {
+      "split": "train",
+      "field": "compatible_pairs",
+      "claimed": 2997,
+      "observed": 2997,
+      "matches": true
+    },
+    {
+      "split": "train",
+      "field": "incompatible_pairs",
+      "claimed": 3003,
+      "observed": 3003,
+      "matches": true
+    },
+    {
+      "split": "train",
+      "field": "dealbreaker_pairs",
+      "claimed": 900,
+      "observed": 900,
+      "matches": true
+    },
+    {
+      "split": "train",
+      "field": "complex_pairs",
+      "claimed": 600,
+      "observed": 600,
+      "matches": true
+    },
+    {
+      "split": "train",
+      "field": "llm_judged_pairs",
+      "claimed": 1200,
+      "observed": 1200,
+      "matches": true
+    },
+    {
+      "split": "train",
+      "field": "realistic_pairs",
+      "claimed": 20,
+      "observed": 20,
+      "matches": true
+    },
+    {
+      "split": "train",
+      "field": "subtle_mismatch_pairs",
+      "claimed": 1180,
+      "observed": 1180,
+      "matches": true
+    },
+    {
+      "split": "train",
+      "field": "categories_used",
+      "claimed": [
+        "dealbreakers",
+        "dealbreakers_and_interests",
+        "interests",
+        "interests_and_lifestyle",
+        "interests_and_values",
+        "lifestyle",
+        "lifestyle_and_interests",
+        "lifestyle_and_values",
+        "realistic_example",
+        "values",
+        "values_and_interests",
+        "values_and_lifestyle"
+      ],
+      "observed": [
+        "dealbreakers",
+        "dealbreakers_and_interests",
+        "interests",
+        "interests_and_lifestyle",
+        "interests_and_values",
+        "lifestyle",
+        "lifestyle_and_interests",
+        "lifestyle_and_values",
+        "realistic_example",
+        "values",
+        "values_and_interests",
+        "values_and_lifestyle"
+      ],
+      "matches": true
+    },
+    {
+      "split": "eval",
+      "field": "total_pairs",
+      "claimed": 1469,
+      "observed": 1469,
+      "matches": true
+    },
+    {
+      "split": "eval",
+      "field": "compatible_pairs",
+      "claimed": 709,
+      "observed": 709,
+      "matches": true
+    },
+    {
+      "split": "eval",
+      "field": "incompatible_pairs",
+      "claimed": 760,
+      "observed": 760,
+      "matches": true
+    },
+    {
+      "split": "eval",
+      "field": "dealbreaker_pairs",
+      "claimed": 215,
+      "observed": 215,
+      "matches": true
+    },
+    {
+      "split": "eval",
+      "field": "complex_pairs",
+      "claimed": 150,
+      "observed": 150,
+      "matches": true
+    },
+    {
+      "split": "eval",
+      "field": "llm_judged_pairs",
+      "claimed": 299,
+      "observed": 299,
+      "matches": true
+    },
+    {
+      "split": "eval",
+      "field": "realistic_pairs",
+      "claimed": 0,
+      "observed": 0,
+      "matches": true
+    },
+    {
+      "split": "eval",
+      "field": "subtle_mismatch_pairs",
+      "claimed": 280,
+      "observed": 280,
+      "matches": true
+    },
+    {
+      "split": "eval",
+      "field": "categories_used",
+      "claimed": [
+        "dealbreakers",
+        "dealbreakers_and_interests",
+        "interests",
+        "interests_and_lifestyle",
+        "interests_and_values",
+        "lifestyle",
+        "lifestyle_and_interests",
+        "lifestyle_and_values",
+        "values",
+        "values_and_interests",
+        "values_and_lifestyle"
+      ],
+      "observed": [
+        "dealbreakers",
+        "dealbreakers_and_interests",
+        "interests",
+        "interests_and_lifestyle",
+        "interests_and_values",
+        "lifestyle",
+        "lifestyle_and_interests",
+        "lifestyle_and_values",
+        "values",
+        "values_and_interests",
+        "values_and_lifestyle"
+      ],
+      "matches": true
+    }
+  ],
+  "duplicates": {
+    "train": {
+      "exact": 22,
+      "exact_rate": 0.0036666666666666666,
+      "unordered": 40,
+      "self_pairs": 0,
+      "conflicting_labels": 0
+    },
+    "eval": {
+      "exact": 1,
+      "exact_rate": 0.0006807351940095302,
+      "unordered": 2,
+      "self_pairs": 0,
+      "conflicting_labels": 0
+    }
+  },
+  "overlap": {
+    "exact_pair_overlap": 0,
+    "unordered_pair_overlap": 9,
+    "shared_texts": 527,
+    "eval_texts": 2863,
+    "shared_text_rate": 0.1840726510653161
+  },
+  "gender_prefix": {
+    "missing_prefix": 0,
+    "order_counts": {
+      "girl-first": 2991,
+      "boy-first": 3009
+    },
+    "same_gender_pairs_train": 0
+  },
+  "cleaning": {
+    "n_before": 6000,
+    "n_after": 5951,
+    "removed_leaked": 9,
+    "removed_duplicate": 40,
+    "leaked_pair_types": {
+      "dealbreaker/label=0": 9
+    }
+  },
+  "overlap_after_cleaning": {
+    "exact_pair_overlap": 0,
+    "unordered_pair_overlap": 0
+  },
+  "split": {
+    "seed": 42,
+    "val_fraction": 0.1,
+    "n_total": 5951,
+    "n_train": 5357,
+    "n_val": 594,
+    "strata": {
+      "label=0|compatible": {
+        "total": 23,
+        "train": 21,
+        "val": 2
+      },
+      "label=0|complex_incompatible": {
+        "total": 233,
+        "train": 210,
+        "val": 23
+      },
+      "label=0|curated_realistic": {
+        "total": 9,
+        "train": 9,
+        "val": 0
+      },
+      "label=0|dealbreaker": {
+        "total": 851,
+        "train": 766,
+        "val": 85
+      },
+      "label=0|incompatible": {
+        "total": 837,
+        "train": 753,
+        "val": 84
+      },
+      "label=0|llm_judged_incompatible": {
+        "total": 510,
+        "train": 459,
+        "val": 51
+      },
+      "label=0|subtle_mismatch": {
+        "total": 491,
+        "train": 442,
+        "val": 49
+      },
+      "label=1|compatible": {
+        "total": 1240,
+        "train": 1116,
+        "val": 124
+      },
+      "label=1|complex_compatible": {
+        "total": 367,
+        "train": 330,
+        "val": 37
+      },
+      "label=1|curated_realistic": {
+        "total": 11,
+        "train": 10,
+        "val": 1
+      },
+      "label=1|llm_judged_compatible": {
+        "total": 690,
+        "train": 621,
+        "val": 69
+      },
+      "label=1|subtle_mismatch": {
+        "total": 689,
+        "train": 620,
+        "val": 69
+      }
+    },
+    "unsplit_strata_kept_in_train": [
+      "label=0|curated_realistic"
+    ],
+    "checks": {
+      "counts_sum_to_original": true,
+      "no_leakage_between_train_and_val": true,
+      "train_label_balance": 0.503453425424678,
+      "val_label_balance": 0.5050505050505051,
+      "label_balance_drift": 0.0015970796258271136,
+      "max_pair_type_drift": 0.0018632595634649025,
+      "val_pair_types_present": 9,
+      "train_pair_types_present": 9
+    }
+  }
+}
