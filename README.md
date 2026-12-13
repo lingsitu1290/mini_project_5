@@ -22,6 +22,45 @@ See [FINDINGS.md](FINDINGS.md) for what the data actually turned out to be.
 
 ---
 
+## Architecture
+
+Each phase is a script that reads the previous phase's files; the shared logic lives in `src/dating_compat/`.
+
+![Architecture](docs/architecture.png)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+
+    subgraph P0["Phase 0 · phase0.py"]
+        SCH["schema.py<br/>Pydantic validation"] --> CLN["dedupe + leakage removal"] --> SPL["splits.py<br/>stratified on label × pair_type"]
+    end
+    SPL --> TR[("train_split.jsonl")]
+    SPL --> VA[("val_split.jsonl")]
+    HF --> EV[("eval_pairs.jsonl<br/>never modified")]
+
+    TR --> P1["Phase 1 · phase1.py<br/>explore.py + quality.py<br/>5 × 20-point quality score"]
+
+    subgraph M["metrics.py (shared by phases 2-4)"]
+        MET["margin · Cohen's d · FPR · AUC<br/>accuracy · cluster purity"]
+    end
+
+    EV --> P2["Phase 2 · phase2.py<br/>baseline all-MiniLM-L6-v2"] --> MET
+    TR --> P3["Phase 3 · phase3.py<br/>training.py: CosineSimilarityLoss"]
+    VA -->|"model selection"| P3
+    P3 --> MOD[("models/run1..run3")]
+    P3 --> LOG["ITERATION_LOG.md"]
+    MOD --> P4["Phase 4 · phase4.py<br/>fine-tuned vs baseline on eval<br/>+ per-pair-type breakdown"]
+    EV --> P4 --> MET
+    MET --> RES[("results/*.json")]
+    RES --> P5["Phase 5 · phase5.py<br/>7 figures"]
+    HF[("HuggingFace<br/>dating-compatibility-pairs")] --> P0
+```
+
+</details>
+
 ## Setup
 
 ```bash
